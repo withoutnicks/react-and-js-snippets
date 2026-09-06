@@ -1,6 +1,8 @@
 .vscode/**
 .vscode-test/**
 .gitignore
+.opencode/**
+pnpm-lock.yaml
 banner.png
 page/**
 vsc-extension-quickstart.md
