@@ -3,6 +3,7 @@
 .gitignore
 .opencode/**
 pnpm-lock.yaml
+pnpm-workspace.yaml
 banner.png
 page/**
 vsc-extension-quickstart.md
