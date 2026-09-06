@@ -1,11 +1,12 @@
 ---
-import Image from 'astro/components/Image.astro';
+import { Image } from 'astro:assets';
 import CodeIcon from '@/assets/icons/CodeIcon.svg';
 import DownloadIcon from '@/assets/icons/DownloadIcon.svg';
 import GithubIcon from '@/assets/icons/Github.svg';
 import SnippetReadme from '@/components/SnippetReadme.astro';
 import { snippetItems } from '@/data/snippets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import './index.css';
 ---
 
 <BaseLayout
@@ -13,7 +14,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 	description="VS Code snippets for React, JavaScript, and TypeScript. Single quotes, no semicolons, modern hooks, and typed patterns."
 >
 	<main class="page-shell">
-		<section class="hero-grid hero-screen">
+		<section class="hero-grid">
 			<div class="hero-copy">
 				<p class="eyebrow flex gap-2 items-center">
 					<CodeIcon /> EXTENSION
@@ -27,7 +28,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 
 				<div class="hero-actions">
 					<a
-						class="primary-link flex gap-2 items-center"
+						class="primary-link"
 						href="https://marketplace.visualstudio.com/items?itemName=wts-dev.wts-react-js-snippets"
 						target="_blank"
 						rel="noreferrer"
@@ -35,7 +36,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 						<DownloadIcon /> INSTALL EXTENSION
 					</a>
 					<a
-						class="secondary-link flex gap-2 items-center"
+						class="secondary-link"
 						href="https://github.com/withoutnicks/react-and-js-snippets"
 						target="_blank"
 						rel="noreferrer"
@@ -52,7 +53,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 				</div>
 
 				<div class="hero-metric mb-auto">
-					<Image src="/logo-without-bg.png" width={300} height={300} alt="WTS Logo" class={'mx-auto '} />
+					<Image src="/logo-without-bg.png" width={300} height={300} alt="WTS Logo" class="mx-auto" />
 				</div>
 			</div>
 		</section>

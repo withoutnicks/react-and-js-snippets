@@ -1,136 +1,131 @@
 ---
-import type { SnippetFocus, SnippetItem } from "../data/snippets";
-import AllIcon from "../assets/icons/AllIcon.svg";
-import GlobalIcon from "../assets/icons/GlobalIcon.svg";
-import ReactIcon from "../assets/icons/ReactIcon.svg";
-import TypeScriptIcon from "../assets/icons/TypescriptIcon.svg";
-import { Code } from "astro:components";
+import { Code } from 'astro:components';
+import type AllIcon from '@/assets/icons/AllIcon.svg';
+import GlobalIcon from '@/assets/icons/GlobalIcon.svg';
+import ReactIcon from '@/assets/icons/ReactIcon.svg';
+import TypeScriptIcon from '@/assets/icons/TypescriptIcon.svg';
+import type { SnippetFocus, SnippetItem } from '@/data/snippets';
+import './SnippetReadme.css';
 
 type Props = {
-  items: SnippetItem[];
+	items: SnippetItem[];
 };
 
 const { items } = Astro.props;
 
 const focusConfig: Record<SnippetFocus, { label: string; icon: typeof AllIcon; lang: string }> = {
-  global: { label: "JavaScript", icon: GlobalIcon, lang: "js" },
-  react: { label: "React", icon: ReactIcon, lang: "tsx" },
-  ts: { label: "TypeScript", icon: TypeScriptIcon, lang: "ts" },
+	global: { label: 'JavaScript', icon: GlobalIcon, lang: 'js' },
+	react: { label: 'React', icon: ReactIcon, lang: 'tsx' },
+	ts: { label: 'TypeScript', icon: TypeScriptIcon, lang: 'ts' },
 };
 
-const focusOrder: SnippetFocus[] = ["react", "global", "ts"];
+const focusOrder: SnippetFocus[] = ['react', 'global', 'ts'];
 
-function resolveSnippet(rawCode: SnippetItem["result"]) {
-  return rawCode
-    .replace(/\$\{\d+\/.*?\/.*?\/(.*?)\}/g, "")
-    .replace(/\$\{TM_FILENAME_BASE[^]*\}/g, "Componente")
-    .replace(/\$\{\d+:?([^}]*)\}/g, "$1")
-    .replace(/\$\d+/g, "");
+function resolveSnippet(rawCode: SnippetItem['result']) {
+	return rawCode
+		.replace(/\$\{\d+\/.*?\/.*?\/(.*?)\}/g, '')
+		.replace(/\$\{TM_FILENAME_BASE[\s\S]*\}/g, 'Componente')
+		.replace(/\$\{\d+:?([^}]*)\}/g, '$1')
+		.replace(/\$\d+/g, '');
 }
 
 function getGroupedItems() {
-  const grouped: Record<SnippetFocus, SnippetItem[]> = {
-    react: [],
-    global: [],
-    ts: [],
-  };
+	const grouped: Record<SnippetFocus, SnippetItem[]> = {
+		react: [],
+		global: [],
+		ts: [],
+	};
 
-  for (const item of items) {
-    grouped[item.focus].push(item);
-  }
+	for (const item of items) {
+		grouped[item.focus].push(item);
+	}
 
-  return grouped;
+	return grouped;
 }
 
 const grouped = getGroupedItems();
 ---
 
 <section class="readme-shell">
-  <div class="readme-body">
-    <div class="readme-section">
-      <h3>Usage</h3>
-      <p>Type a prefix in a <code>.js</code>, <code>.ts</code>, <code>.jsx</code>, or <code>.tsx</code> file and press <kbd>Tab</kbd> to expand.</p>
-    </div>
+	<div class="readme-body">
+		<div class="readme-section">
+			<h3>Usage</h3>
+			<p>
+				Type a prefix in a <code>.js</code>, <code>.ts</code>, <code>.jsx</code>, or <code>.tsx</code> file and press
+				<kbd>Tab</kbd> to expand.
+			</p>
+		</div>
 
-    {
-      focusOrder.map((focus) => {
-        const config = focusConfig[focus];
-        const groupItems = grouped[focus];
-        const Icon = config.icon;
+		{
+			focusOrder.map((focus) => {
+				const config = focusConfig[focus];
+				const groupItems = grouped[focus];
+				const Icon = config.icon;
 
-        if (groupItems.length === 0) return null;
+				if (groupItems.length === 0) return null;
 
-        const displayItems = groupItems.slice(0, 6);
+				const displayItems = groupItems.slice(0, 6);
 
-        return (
-          <div class="readme-section">
-            <h3 class="readme-section-title">
-              <Icon class="section-icon" />
-              {config.label}
-            </h3>
-            <div class="snippet-list">
-              {displayItems.map((item) => (
-                <div class="snippet-card">
-                  <div class="snippet-meta">
-                    <code class="snippet-prefix">{item.prefix}</code>
-                    {item.prefixes.length > 1 ? (
-                      <span class="snippet-aliases">
-                        {item.prefixes.slice(1).join(" / ")}
-                      </span>
-                    ) : null}
-                  </div>
-                  <div class="snippet-info">
-                    <span>{item.description}</span>
-                  </div>
-                  <div class="snippet-code">
-                    <Code
-                      code={resolveSnippet(item.result)}
-                      lang={config.lang}
-                      theme="dark-plus"
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-            {groupItems.length > 6 ? (
-              <details class="readme-details">
-                <summary>View all {groupItems.length} {config.label.toLowerCase()} snippets</summary>
-                <div class="snippet-list snippet-list-full">
-                  {groupItems.slice(6).map((item) => (
-                    <div class="snippet-card snippet-card-compact">
-                      <div class="snippet-meta">
-                        <code class="snippet-prefix">{item.prefix}</code>
-                        {item.prefixes.length > 1 ? (
-                          <span class="snippet-aliases">
-                            {item.prefixes.slice(1).join(" / ")}
-                          </span>
-                        ) : null}
-                      </div>
-                      <div class="snippet-info">
-                        <strong>{item.action}</strong>
-                        <span>{item.description}</span>
-                      </div>
-                      <div class="snippet-code">
-                        <Code
-                          code={resolveSnippet(item.result)}
-                          lang={config.lang}
-                          theme="dark-plus"
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </details>
-            ) : null}
-          </div>
-        );
-      })
-    }
+				return (
+					<div class="readme-section">
+						<h3 class="readme-section-title">
+							<Icon class="section-icon" />
+							{config.label}
+						</h3>
+						<div class="snippet-list">
+							{displayItems.map((item) => (
+								<div class="snippet-card">
+									<div class="snippet-meta">
+										<code class="snippet-prefix">{item.prefix}</code>
+										{item.prefixes.length > 1 ? (
+											<span class="snippet-aliases">{item.prefixes.slice(1).join(' / ')}</span>
+										) : null}
+									</div>
+									<div class="snippet-info">
+										<span>{item.description}</span>
+									</div>
+									<div class="snippet-code">
+										<Code code={resolveSnippet(item.result)} lang={config.lang} theme="dark-plus" />
+									</div>
+								</div>
+							))}
+						</div>
+						{groupItems.length > 6 ? (
+							<details class="readme-details">
+								<summary>
+									View all {groupItems.length} {config.label.toLowerCase()} snippets
+								</summary>
+								<div class="snippet-list snippet-list-full">
+									{groupItems.slice(6).map((item) => (
+										<div class="snippet-card snippet-card-compact">
+											<div class="snippet-meta">
+												<code class="snippet-prefix">{item.prefix}</code>
+												{item.prefixes.length > 1 ? (
+													<span class="snippet-aliases">{item.prefixes.slice(1).join(' / ')}</span>
+												) : null}
+											</div>
+											<div class="snippet-info">
+												<strong>{item.action}</strong>
+												<span>{item.description}</span>
+											</div>
+											<div class="snippet-code">
+												<Code code={resolveSnippet(item.result)} lang={config.lang} theme="dark-plus" />
+											</div>
+										</div>
+									))}
+								</div>
+							</details>
+						) : null}
+					</div>
+				);
+			})
+		}
 
-    <div class="readme-footer">
-      <p>
-        See the full catalog in the <a href="https://github.com/withoutnicks/react-and-js-snippets" target="_blank" rel="noreferrer">repository</a>.
-      </p>
-    </div>
-  </div>
+		<div class="readme-footer">
+			<p>
+				See the full catalog in the
+				<a href="https://github.com/withoutnicks/react-and-js-snippets" target="_blank" rel="noreferrer">repository</a>.
+			</p>
+		</div>
+	</div>
 </section>

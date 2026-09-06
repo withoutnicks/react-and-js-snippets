@@ -1,0 +1,176 @@
+.readme-shell {
+	display: grid;
+	gap: var(--space-xl);
+	padding-top: 32px;
+}
+
+.readme-body {
+	display: grid;
+	gap: var(--space-xl);
+}
+
+.readme-section {
+	display: grid;
+	gap: var(--space-md);
+	padding: var(--space-xl);
+	border: 1px solid var(--border-visible);
+	background: rgba(17, 17, 17, 0.82);
+}
+
+.readme-section h3 {
+	margin: 0;
+	color: var(--text-display);
+	font-size: clamp(1.2rem, 3vw, 1.6rem);
+	font-weight: 400;
+	letter-spacing: -0.02em;
+}
+
+.readme-section p {
+	margin: 0;
+	color: var(--text-secondary);
+	font-size: 0.95rem;
+	line-height: 1.6;
+}
+
+.readme-section code {
+	padding: 2px 6px;
+	border-radius: 4px;
+	background: rgba(255, 255, 255, 0.06);
+	font-family: "Space Mono", "JetBrains Mono", monospace;
+	font-size: 0.88rem;
+	color: var(--text-primary);
+}
+
+.readme-section kbd {
+	padding: 2px 6px;
+	border: 1px solid var(--border);
+	border-radius: 4px;
+	background: rgba(255, 255, 255, 0.04);
+	font-family: "Space Mono", "JetBrains Mono", monospace;
+	font-size: 0.82rem;
+	color: var(--text-primary);
+}
+
+.readme-section-title {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.section-icon {
+	width: 24px;
+	height: 24px;
+	flex: 0 0 auto;
+}
+
+.snippet-list {
+	display: grid;
+	gap: var(--space-md);
+}
+
+.snippet-list-full {
+	padding: 16px;
+}
+
+.snippet-card {
+	display: grid;
+	gap: 10px;
+	padding: 16px;
+	border: 1px solid var(--border);
+	background: rgba(255, 255, 255, 0.02);
+}
+
+.snippet-card-compact {
+	padding: 12px;
+}
+
+.snippet-meta {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+.snippet-prefix {
+	padding: 2px 8px;
+	border-radius: 4px;
+	background: rgba(255, 255, 255, 0.08);
+	font-family: "Space Mono", "JetBrains Mono", monospace;
+	font-size: 0.85rem;
+	color: var(--text-display);
+}
+
+.snippet-aliases {
+	color: var(--text-disabled);
+	font-family: "Space Mono", "JetBrains Mono", monospace;
+	font-size: 0.78rem;
+}
+
+.snippet-info {
+	display: grid;
+	gap: 4px;
+}
+
+.snippet-info strong {
+	color: var(--text-display);
+	font-size: 0.95rem;
+}
+
+.snippet-info span {
+	color: var(--text-secondary);
+	font-size: 0.84rem;
+	line-height: 1.5;
+}
+
+.snippet-code {
+	overflow-x: auto;
+}
+
+.snippet-code pre {
+	margin: 0;
+	padding: 12px;
+	border: 1px solid var(--border);
+	background: rgba(255, 255, 255, 0.02);
+}
+
+.readme-details {
+	border: 1px solid var(--border);
+	background: rgba(255, 255, 255, 0.02);
+}
+
+.readme-details summary {
+	padding: 12px 16px;
+	cursor: pointer;
+	font-family: "Space Mono", "JetBrains Mono", monospace;
+	font-size: 0.85rem;
+	color: var(--text-secondary);
+	transition: color 180ms ease;
+}
+
+.readme-details summary:hover {
+	color: var(--text-primary);
+}
+
+.readme-details[open] summary {
+	border-bottom: 1px solid var(--border);
+	color: var(--text-primary);
+}
+
+.readme-footer {
+	padding: var(--space-lg);
+	border: 1px solid var(--border-visible);
+	background: rgba(17, 17, 17, 0.82);
+	text-align: center;
+}
+
+.readme-footer p {
+	margin: 0;
+	color: var(--text-secondary);
+	font-size: 0.9rem;
+}
+
+.readme-footer a {
+	color: var(--accent);
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
