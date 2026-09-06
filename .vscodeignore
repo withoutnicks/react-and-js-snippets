@@ -1,5 +1,6 @@
 .vscode/**
 .vscode-test/**
 .gitignore
+banner.png
 page/**
 vsc-extension-quickstart.md

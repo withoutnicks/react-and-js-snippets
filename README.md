@@ -1,331 +1,413 @@
-# React, TypeScript & JavaScript Snippets
+# Modern React, JS & TypeScript Snippets
 
-> Uses **single quotes** and **no semicolons** by default.
+VS Code snippets for React, JavaScript, and TypeScript.
 
-Curated VS Code snippets for JavaScript, TypeScript, React, and modern hook-heavy workflows.
+## WRITE LESS - DO MORE +
 
-- JavaScript utilities and control flow
-- TypeScript declarations and utility types
-- React components, hooks, lazy loading, and typed patterns
+Type a prefix in a `.js`, `.ts`, `.jsx`, or `.tsx` file and press `Tab` to expand.
 
-## What Changed
+![Write Less - Do More](./banner.png)
 
-This version standardizes the snippet collection around a few rules:
+## React
 
-- consistent descriptions and placeholder order
-- aliases where existing prefixes were worth preserving
-- React snippets available in `.js` and `.ts` files when they make sense
-- cleaner separation between global, TypeScript, and React-focused snippets
+### Imports
 
-## Inventory
+```jsx
+// imt / impt → PropTypes import
+import PropTypes from 'prop-types'
 
-Status key:
-
-- `stable`: existing snippet kept as-is or with minor polish
-- `updated`: existing prefix kept, expansion or docs improved
-- `alias`: existing prefix retained and paired with a clearer alias
-- `new`: new snippet added in the current pass
-
-| Area | Prefixes | Status | Notes |
-| --- | --- | --- | --- |
-| Global utils | `l`, `l=`, `dl=`, `dco=` | stable | Same intent, cleaner placeholders and descriptions |
-| Global const | `co`, `co=` | updated | `co` now expands to a valid assignment instead of an invalid const declaration |
-| Control flow | `if`, `el`, `ifel`, `elif`, `ter`, `tc`, `tf`, `tcf`, `sw` | updated | Better tab order and default placeholder names |
-| Functions | `arrow`, `f`, `fn`, `afb` | stable | Naming and placeholder cleanup |
-| Functions | `afn` | new | Async function snippet |
-| Objects & arrays | `deso`, `desa` | stable | Documentation aligned with output |
-| Iterables | `fe`, `map`, `reduce`, `filter`, `find` | updated | `reduce` now includes a return and explicit initial value |
-| Modules | `imp`, `imd`, `imr`, `exd` | stable | Named/default import wording standardized |
-| CSS imports | `imcss`, `impcss`, `imcssmd`, `impcssmd` | alias | Short prefixes preserved and README-friendly aliases added |
-| Console & timers | `cl`, `ce`, `cw`, `ct`, `st`, `si`, `sim` | stable | Descriptions standardized |
-| TypeScript | `tst`, `tsi`, `tsen` | stable | Existing declarations preserved |
-| TypeScript | `tsu`, `tsrec` | new | Union and `Record` helpers |
-| React imports | `imt`, `impt` | alias | PropTypes import now has a clearer alias |
-| React components | `rf`, `rfd`, `ra`, `rad`, `tsrf`, `tsrfd`, `tsra`, `tsrad` | updated | Consistent component shapes and file-name-based component names |
-| React components | `rfc`, `rfcd`, `rafc`, `rafcd`, `tsfc`, `tsfcd`, `tsafc`, `tsafcd` | new | Clearer aliases for component-generation snippets |
-| React hooks | `us`, `useState`, `usl`, `useStateLazy`, `ured`, `useReducer`, `ue`, `useEffect`, `ucx`, `useContext`, `uc`, `useCallback`, `um`, `useMemo`, `uref`, `useRef`, `uid`, `useId` | updated | Existing hooks standardized and documented |
-| React hooks | `ule`, `useLayoutEffect`, `utr`, `useTransition`, `udv`, `useDeferredValue`, `uee`, `useEffectEvent` | new | Modern React coverage added |
-| React utilities | `lazy` | updated | Lazy import documented and available in `.js`, `.ts`, `.jsx`, `.tsx` |
-
-## Snippets
-
-### Global
-
-#### `l`
-
-```js
-let name
+// lazy → Lazy component import
+const Component = lazy(() => import('./Component'))
 ```
 
-#### `l=`
+### Components
 
-```js
-let name = value
-```
-
-#### `co` or `co=`
-
-```js
-const name = value
-```
-
-#### `dl=`
-
-```js
-let { name } = value
-```
-
-#### `dco=`
-
-```js
-const { name } = value
-```
-
-### Control
-
-#### `if`
-
-```js
-if (condition) {
-  // code
-}
-```
-
-#### `ifel`
-
-```js
-if (condition) {
-  // code
-} else {
-  // code
-}
-```
-
-#### `tc`
-
-```js
-try {
-  // code
-} catch (error) {
-  // code
-}
-```
-
-#### `sw`
-
-```js
-switch (value) {
-  case caseValue:
-    break
-  default:
-}
-```
-
-### Functions
-
-#### `arrow`
-
-```js
-const name = (args) => {
-  // code
-}
-```
-
-#### `fn`
-
-```js
-function name(args) {
-  // code
-}
-```
-
-#### `afn`
-
-```js
-async function name(args) {
-  // code
-}
-```
-
-### Modules
-
-#### `imp`
-
-```js
-import { moduleName } from 'module'
-```
-
-#### `imd`
-
-```js
-import moduleName from 'module'
-```
-
-#### `imcss` or `impcss`
-
-```js
-import './styles.css'
-```
-
-#### `imcssmd` or `impcssmd`
-
-```js
-import styles from './styles.module.css'
-```
-
-### TypeScript
-
-#### `tst`
-
-```ts
-type Name = {
-  // fields
-}
-```
-
-#### `tsi`
-
-```ts
-interface Name {
-  // fields
-}
-```
-
-#### `tsen`
-
-```ts
-enum Name {
-  // values
-}
-```
-
-#### `tsu`
-
-```ts
-type Name = TypeA | TypeB
-```
-
-#### `tsrec`
-
-```ts
-type Name = Record<string, unknown>
-```
-
-### React Components
-
-#### `rf` or `rfc`
-
-```tsx
+```jsx
+// rf / rfc → Named function component
 export function Component() {
-  return <div>Component</div>
+  return (
+    <div>Component</div>
+  )
 }
-```
 
-#### `rfd` or `rfcd`
-
-```tsx
+// rfd / rfcd → Default exported function component
 function Component() {
-  return <div>Component</div>
+  return (
+    <div>Component</div>
+  )
+}
+
+export default Component
+
+// ra / rafc → Named arrow component
+export const Component = () => {
+  return (
+    <div>Component</div>
+  )
+}
+
+// rad / rafcd → Default exported arrow component
+const Component = () => {
+  return (
+    <div>Component</div>
+  )
 }
 
 export default Component
 ```
 
-#### `ra` or `rafc`
+### Typed Components
 
 ```tsx
-export const Component = () => {
-  return <div>Component</div>
+// tsrf / tsfc → Typed function component
+interface Props {
+  title: string
 }
-```
 
-#### `tsra` or `tsafc`
+export function Component({ title }: Props) {
+  return (
+    <div>Component</div>
+  )
+}
 
-```tsx
+// tsrfd / tsfcd → Typed default exported function component
+interface Props {
+  title: string
+}
+
+function Component({ title }: Props) {
+  return (
+    <div>Component</div>
+  )
+}
+
+export default Component
+
+// tsra / tsafc → Typed arrow component
 interface Props {
   title: string
 }
 
 export const Component = ({ title }: Props) => {
-  return <div>{title}</div>
+  return (
+    <div>Component</div>
+  )
 }
+
+// tsrad / tsafcd → Typed default exported arrow component
+interface Props {
+  title: string
+}
+
+const Component = ({ title }: Props) => {
+  return (
+    <div>Component</div>
+  )
+}
+
+export default Component
 ```
 
-### React Hooks
+### Hooks
 
-#### `us` or `useState`
-
-```ts
+```jsx
+// us / useState → useState declaration
 const [state, setState] = useState(initialState)
-```
 
-#### `ue` or `useEffect`
+// usl / useStateLazy → useState lazy initializer
+const [state, setState] = useState(() => initialState)
 
-```ts
+// ured / useReducer → useReducer declaration
+const [state, dispatch] = useReducer(reducer, initialState)
+
+// ue / useEffect → useEffect block
 useEffect(() => {
-  // code
+  // side effect
 }, [])
-```
 
-#### `ule` or `useLayoutEffect`
-
-```ts
+// ule / useLayoutEffect → useLayoutEffect block
 useLayoutEffect(() => {
-  // code
+  // layout effect
 }, [])
-```
 
-#### `utr` or `useTransition`
+// ucx / useContext → useContext declaration
+const context = useContext(Context)
 
-```ts
+// uc / useCallback → useCallback declaration
+const memoizedCallback = useCallback((args) => {
+  // callback body
+}, [])
+
+// um / useMemo → useMemo declaration
+const memoizedValue = useMemo(() => {
+  return value
+}, [])
+
+// uref / useRef → useRef declaration
+const ref = useRef(null)
+
+// uid / useId → useId declaration
+const id = useId()
+
+// utr / useTransition → useTransition declaration
 const [isPending, startTransition] = useTransition()
-```
 
-#### `udv` or `useDeferredValue`
-
-```ts
+// udv / useDeferredValue → useDeferredValue declaration
 const deferredValue = useDeferredValue(value)
-```
 
-#### `uee` or `useEffectEvent`
-
-```ts
+// uee / useEffectEvent → useEffectEvent declaration
 const handleEvent = useEffectEvent((event) => {
-  // code
+  // event handler
 })
 ```
 
-### React Utility
+## JavaScript
 
-#### `lazy`
+### Variables
+
+```js
+// l → Let declaration
+let name
+
+// l= → Let assignment
+let name = value
+
+// dl= → Destructuring let assignment
+let { name } = value
+
+// co / co= → Const assignment
+const name = value
+
+// dco= → Destructuring const assignment
+const { name } = value
+
+// deso → Destructure object
+const { value } = object
+
+// desa → Destructure array
+const [value] = array
+```
+
+### Functions
+
+```js
+// arrow → Arrow function assignment
+const name = (args) => {
+  // body
+}
+
+// f → Anonymous function
+function (args) {
+  // body
+}
+
+// fn → Named function
+function name(args) {
+  // body
+}
+
+// afb → Arrow function expression
+(args) => {
+  // body
+}
+
+// afn → Async function
+async function name(args) {
+  // body
+}
+```
+
+### Control Flow
+
+```js
+// if → If statement
+if (condition) {
+  // body
+}
+
+// el → Else statement
+else {
+  // body
+}
+
+// ifel → If/else statement
+if (condition) {
+  // if body
+} else {
+  // else body
+}
+
+// elif → Else if statement
+else if (condition) {
+  // body
+}
+
+// ter → Ternary expression
+condition ? trueValue : falseValue
+
+// tc → Try/catch block
+try {
+  // try body
+} catch (error) {
+  // catch body
+}
+
+// tf → Try/finally block
+try {
+  // try body
+} finally {
+  // finally body
+}
+
+// tcf → Try/catch/finally block
+try {
+  // try body
+} catch (error) {
+  // catch body
+} finally {
+  // finally body
+}
+
+// sw → Switch statement
+switch (value) {
+  case caseValue:
+    // case body
+    break
+  default:
+    // default body
+}
+```
+
+### Iterables
+
+```js
+// fe → forEach loop
+items.forEach((item) => {
+  // body
+})
+
+// map → Map callback
+items.map((item) => {
+  // body
+})
+
+// reduce → Reduce callback
+items.reduce((previous, current) => {
+  // body
+  return previous
+}, initialValue)
+
+// filter → Filter callback
+items.filter((item) => {
+  // body
+})
+
+// find → Find callback
+items.find((item) => {
+  // body
+})
+```
+
+### Modules
+
+```js
+// exd → Export default
+export default value
+
+// imp → Named import
+import { moduleName } from 'module'
+
+// imd → Default import
+import moduleName from 'module'
+
+// imr → React import
+import React from 'react'
+
+// imcss / impcss → CSS import
+import './styles.css'
+
+// imcssmd / impcssmd → CSS module import
+import styles from './styles.module.css'
+```
+
+### Console
+
+```js
+// cl → console.log
+console.log(value)
+
+// ce → console.error
+console.error(error)
+
+// cw → console.warn
+console.warn(value)
+
+// ct → console.table
+console.table(value)
+```
+
+### Timers
+
+```js
+// st → setTimeout
+setTimeout(() => {
+  // body
+}, delay)
+
+// si → setInterval
+setInterval(() => {
+  // body
+}, delay)
+
+// sim → setImmediate
+setImmediate(() => {
+  // body
+})
+```
+
+### Return
+
+```js
+// r → Return statement
+return value
+```
+
+## TypeScript
 
 ```ts
-const Component = lazy(() => import('./Component'))
+// tst → Type declaration
+type Name = {
+  // properties
+}
+
+// tsi → Interface declaration
+interface Name {
+  // properties
+}
+
+// tsen → Enum declaration
+enum Name {
+  // members
+}
+
+// tsu → Union type declaration
+type Name = TypeA | TypeB
+
+// tsrec → Record type declaration
+type Name = Record<string, unknown>
 ```
 
-## Landing Page Workspace
+## Conventions
 
-The repo now includes a `page/` workspace for a polished extension landing page.
+- **Single quotes** by default
+- **No semicolons**
+- Tab stops for names, values, and conditions
+- Aliases for common prefixes (e.g. `us` and `useState`)
 
-Stack:
 
-- Astro
-- Tailwind CSS
-- Preact islands for small interactive pieces
+## License
 
-Suggested commands:
-
-```bash
-cd page
-npm install
-npm run dev
-```
-
-## Install
-
-Search **React, Typescript & Javascript Snippets** in the VS Code Marketplace or open:
-
-`https://marketplace.visualstudio.com/items?itemName=wts-dev.wts-react-js-snippets`
+MIT
 
 ## Credits
 

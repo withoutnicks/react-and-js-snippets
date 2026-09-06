@@ -1,17 +1,30 @@
 {
-  "name": "wts-react-js-snippets-page",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview"
-  },
-  "dependencies": {
-    "@astrojs/preact": "^4.0.0",
-    "@tailwindcss/vite": "^4.0.0",
-    "astro": "^5.0.0",
-    "preact": "^10.26.4",
-    "tailwindcss": "^4.0.0"
-  }
+	"name": "wts-react-js-snippets-page",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "astro dev",
+		"build": "astro build",
+		"preview": "astro preview",
+		"lint": "biome lint",
+		"lint:fix": "biome lint --write",
+		"format": "biome format --write",
+		"format:check": "biome format",
+		"check": "biome check",
+		"check:fix": "biome check --write",
+		"format:astro": "prettier --write \"**/*.astro\"",
+		"format:astro:check": "prettier --check \"**/*.astro\""
+	},
+	"dependencies": {
+		"@astrojs/preact": "^4.0.0",
+		"@tailwindcss/vite": "^4.0.0",
+		"astro": "^5.0.0",
+		"preact": "^10.26.4",
+		"tailwindcss": "^4.0.0"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.2.4",
+		"prettier": "^3.6.2",
+		"prettier-plugin-astro": "^0.14.1"
+	}
 }
