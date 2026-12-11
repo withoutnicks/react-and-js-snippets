@@ -2,7 +2,7 @@
   "name": "wts-react-js-snippets",
   "displayName": "React, Typescript & Javascript Snippets",
   "description": "VS Code snippets for React, JavaScript, and TypeScript.",
-  "version": "1.5.0",
+  "version": "2.0.0",
   "icon": "logo.png",
   "author": {
     "name": "withoutnicks"
