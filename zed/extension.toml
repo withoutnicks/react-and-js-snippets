@@ -1,0 +1,13 @@
+id = "react-ts-short-prefixes-snippets"
+name = "React & TypeScript Snippets: Short Prefixes"
+version = "1.5.0"
+schema_version = 1
+authors = ["wts-dev"]
+description = "Short-prefix snippets for React, JavaScript, and TypeScript."
+repository = "https://github.com/withoutnicks/react-and-js-snippets"
+
+snippets = [
+	"./snippets/javascript.json",
+	"./snippets/typescript.json",
+	"./snippets/tsx.json",
+]

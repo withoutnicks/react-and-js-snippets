@@ -1,417 +1,118 @@
-# Modern React, JS & TypeScript Snippets
+# Modern React, JavaScript & TypeScript Snippets
 
-VS Code snippets for React, JavaScript, and TypeScript.
+A collection of useful code snippets for modern React, JavaScript, and TypeScript development.
 
-## WRITE LESS - DO MORE +
-
-Type a prefix in a `.js`, `.ts`, `.jsx`, or `.tsx` file and press `Tab` to expand.
-
-![Write Less - Do More](./banner.png)
+Type a snippet prefix in a `.js`, `.ts`, `.jsx`, or `.tsx` file and press `Tab` to expand it.
 
 ## React
 
-### Imports
-
-```jsx
-// imt / impt → PropTypes import
-import PropTypes from 'prop-types'
-
-// lazy → Lazy component import
-const Component = lazy(() => import('./Component'))
-```
-
-### Components
-
-```jsx
-// rf / rfc → Named function component
-export function Component() {
-  return (
-    <div>Component</div>
-  )
-}
-
-// rfd / rfcd → Default exported function component
-function Component() {
-  return (
-    <div>Component</div>
-  )
-}
-
-export default Component
-
-// ra / rafc → Named arrow component
-export const Component = () => {
-  return (
-    <div>Component</div>
-  )
-}
-
-// rad / rafcd → Default exported arrow component
-const Component = () => {
-  return (
-    <div>Component</div>
-  )
-}
-
-export default Component
-```
-
-### Typed Components
-
-```tsx
-// tsrf / tsfc → Typed function component
-interface Props {
-  title: string
-}
-
-export function Component({ title }: Props) {
-  return (
-    <div>Component</div>
-  )
-}
-
-// tsrfd / tsfcd → Typed default exported function component
-interface Props {
-  title: string
-}
-
-function Component({ title }: Props) {
-  return (
-    <div>Component</div>
-  )
-}
-
-export default Component
-
-// tsra / tsafc → Typed arrow component
-interface Props {
-  title: string
-}
-
-export const Component = ({ title }: Props) => {
-  return (
-    <div>Component</div>
-  )
-}
-
-// tsrad / tsafcd → Typed default exported arrow component
-interface Props {
-  title: string
-}
-
-const Component = ({ title }: Props) => {
-  return (
-    <div>Component</div>
-  )
-}
-
-export default Component
-```
-
-### Hooks
-
-```jsx
-// us / useState → useState declaration
-const [state, setState] = useState(initialState)
-
-// usl / useStateLazy → useState lazy initializer
-const [state, setState] = useState(() => initialState)
-
-// ured / useReducer → useReducer declaration
-const [state, dispatch] = useReducer(reducer, initialState)
-
-// ue / useEffect → useEffect block
-useEffect(() => {
-  // side effect
-}, [])
-
-// ule / useLayoutEffect → useLayoutEffect block
-useLayoutEffect(() => {
-  // layout effect
-}, [])
-
-// ucx / useContext → useContext declaration
-const context = useContext(Context)
-
-// uc / useCallback → useCallback declaration
-const memoizedCallback = useCallback((args) => {
-  // callback body
-}, [])
-
-// um / useMemo → useMemo declaration
-const memoizedValue = useMemo(() => {
-  return value
-}, [])
-
-// uref / useRef → useRef declaration
-const ref = useRef(null)
-
-// uid / useId → useId declaration
-const id = useId()
-
-// utr / useTransition → useTransition declaration
-const [isPending, startTransition] = useTransition()
-
-// udv / useDeferredValue → useDeferredValue declaration
-const deferredValue = useDeferredValue(value)
-
-// uee / useEffectEvent → useEffectEvent declaration
-const handleEvent = useEffectEvent((event) => {
-  // event handler
-})
-```
+| Prefix | Description |
+| --- | --- |
+| `lazy` | Insert a lazy import |
+| `rf` / `rfc` | Create a named function component |
+| `rfd` / `rfcd` | Create a default-exported function component |
+| `ra` / `rafc` | Create a named arrow function component |
+| `rad` / `rafcd` | Create a default-exported arrow function component |
+| `fr` | Insert a `forwardRef` component |
+| `rm` | Insert a `React.memo` component |
+| `cc` | Insert a `createContext` declaration |
+| `us` / `useState` | Insert a `useState` declaration |
+| `usl` / `useStateLazy` | Insert a `useState` declaration with lazy initialization |
+| `ured` / `useReducer` | Insert a `useReducer` declaration |
+| `ue` / `useEffect` | Insert a `useEffect` hook |
+| `ule` / `useLayoutEffect` | Insert a `useLayoutEffect` hook |
+| `ucx` / `useContext` | Insert a `useContext` declaration |
+| `uc` / `useCallback` | Insert a `useCallback` declaration |
+| `um` / `useMemo` | Insert a `useMemo` declaration |
+| `uref` / `useRef` | Insert a `useRef` declaration |
+| `uid` / `useId` | Insert a `useId` declaration |
+| `utr` / `useTransition` | Insert a `useTransition` declaration |
+| `udv` / `useDeferredValue` | Insert a `useDeferredValue` declaration |
+| `uee` / `useEffectEvent` | Insert a `useEffectEvent` declaration |
+| `onchange` | Insert an `onChange` event handler |
+| `onsubmit` | Insert an `onSubmit` event handler |
+| `onclick` | Insert an `onClick` event handler |
 
 ## JavaScript
 
-### Variables
-
-```js
-// l → Let declaration
-let name
-
-// l= → Let assignment
-let name = value
-
-// dl= → Destructuring let assignment
-let { name } = value
-
-// co / co= → Const assignment
-const name = value
-
-// dco= → Destructuring const assignment
-const { name } = value
-
-// deso → Destructure object
-const { value } = object
-
-// desa → Destructure array
-const [value] = array
-```
-
-### Functions
-
-```js
-// arrow → Arrow function assignment
-const name = (args) => {
-  // body
-}
-
-// f → Anonymous function
-function (args) {
-  // body
-}
-
-// fn → Named function
-function name(args) {
-  // body
-}
-
-// afb → Arrow function expression
-(args) => {
-  // body
-}
-
-// afn → Async function
-async function name(args) {
-  // body
-}
-```
-
-### Control Flow
-
-```js
-// if → If statement
-if (condition) {
-  // body
-}
-
-// el → Else statement
-else {
-  // body
-}
-
-// ifel → If/else statement
-if (condition) {
-  // if body
-} else {
-  // else body
-}
-
-// elif → Else if statement
-else if (condition) {
-  // body
-}
-
-// ter → Ternary expression
-condition ? trueValue : falseValue
-
-// tc → Try/catch block
-try {
-  // try body
-} catch (error) {
-  // catch body
-}
-
-// tf → Try/finally block
-try {
-  // try body
-} finally {
-  // finally body
-}
-
-// tcf → Try/catch/finally block
-try {
-  // try body
-} catch (error) {
-  // catch body
-} finally {
-  // finally body
-}
-
-// sw → Switch statement
-switch (value) {
-  case caseValue:
-    // case body
-    break
-  default:
-    // default body
-}
-```
-
-### Iterables
-
-```js
-// fe → forEach loop
-items.forEach((item) => {
-  // body
-})
-
-// map → Map callback
-items.map((item) => {
-  // body
-})
-
-// reduce → Reduce callback
-items.reduce((previous, current) => {
-  // body
-  return previous
-}, initialValue)
-
-// filter → Filter callback
-items.filter((item) => {
-  // body
-})
-
-// find → Find callback
-items.find((item) => {
-  // body
-})
-```
-
-### Modules
-
-```js
-// exd → Export default
-export default value
-
-// imp → Named import
-import { moduleName } from 'module'
-
-// imd → Default import
-import moduleName from 'module'
-
-// imr → React import
-import React from 'react'
-
-// imcss / impcss → CSS import
-import './styles.css'
-
-// imcssmd / impcssmd → CSS module import
-import styles from './styles.module.css'
-```
-
-### Console
-
-```js
-// cl → console.log
-console.log(value)
-
-// ce → console.error
-console.error(error)
-
-// cw → console.warn
-console.warn(value)
-
-// ct → console.table
-console.table(value)
-```
-
-### Timers
-
-```js
-// st → setTimeout
-setTimeout(() => {
-  // body
-}, delay)
-
-// si → setInterval
-setInterval(() => {
-  // body
-}, delay)
-
-// sim → setImmediate
-setImmediate(() => {
-  // body
-})
-```
-
-### Return
-
-```js
-// r → Return statement
-return value
-```
+| Prefix | Description |
+| --- | --- |
+| `lt` | Insert a `let` assignment |
+| `dlt` | Insert a destructuring `let` assignment |
+| `co` | Insert a `const` assignment |
+| `deso` | Destructure an object |
+| `desa` | Destructure an array |
+| `el` | Insert an `else` statement |
+| `ifel` | Insert an `if/else` statement |
+| `elif` | Insert an `else if` statement |
+| `ter` | Insert a ternary expression |
+| `tc` | Insert a `try/catch` block |
+| `tf` | Insert a `try/finally` block |
+| `tcf` | Insert a `try/catch/finally` block |
+| `sw` | Insert a `switch` statement |
+| `arrow` | Insert an arrow function expression |
+| `fn` | Insert a named function |
+| `arf` | Insert an arrow function assignment |
+| `afn` | Insert an async function |
+| `fe` | Insert a `forEach` loop |
+| `map` | Insert a `map` callback |
+| `reduce` | Insert a `reduce` callback |
+| `filter` | Insert a `filter` callback |
+| `find` | Insert a `find` callback |
+| `ret` | Insert a `return` statement |
+| `exd` | Insert an `export default` statement |
+| `imp` | Insert a named import |
+| `imd` | Insert a default import |
+| `imcss` / `impcss` | Insert a CSS import |
+| `imcssmd` / `impcssmd` | Insert a CSS module import |
+| `cl` | Insert a `console.log` call |
+| `ce` | Insert a `console.error` call |
+| `cw` | Insert a `console.warn` call |
+| `ct` | Insert a `console.table` call |
+| `st` | Insert a `setTimeout` call |
+| `si` | Insert a `setInterval` call |
 
 ## TypeScript
 
-```ts
-// tst → Type declaration
-type Name = {
-  // properties
-}
+| Prefix | Description |
+| --- | --- |
+| `tst` | Insert a type declaration |
+| `tsi` | Insert an interface declaration |
+| `tsen` | Insert an enum declaration |
+| `tsu` | Insert a union type declaration |
+| `tsrec` | Insert a `Record` type declaration |
+| `tsg` | Insert a generic type declaration |
+| `tsig` | Insert a generic interface declaration |
+| `tsguard` | Insert a type guard |
+| `tsassert` | Insert a type assertion |
+| `tstuple` | Insert a tuple type declaration |
+| `tsro` | Insert a `Readonly` type declaration |
+| `tspt` | Insert a `Partial` type declaration |
+| `tsreq` | Insert a `Required` type declaration |
+| `tspick` | Insert a `Pick` type declaration |
+| `tsomit` | Insert an `Omit` type declaration |
+| `tsex` | Insert an `Exclude` type declaration |
+| `tsext` | Insert an `Extract` type declaration |
+| `tsnn` | Insert a `NonNullable` type declaration |
+| `tsret` | Insert a `ReturnType` type declaration |
+| `tspar` | Insert a `Parameters` type declaration |
+| `tsinst` | Insert an `InstanceType` type declaration |
+| `tsawa` | Insert an `Awaited` type declaration |
 
-// tsi → Interface declaration
-interface Name {
-  // properties
-}
+## Usage
 
-// tsen → Enum declaration
-enum Name {
-  // members
-}
+1. Open a supported JavaScript, TypeScript, JSX, or TSX file.
+2. Type the desired snippet prefix.
+3. Press `Tab` to expand the snippet.
+4. Replace the placeholders with your code.
 
-// tsu → Union type declaration
-type Name = TypeA | TypeB
+## Acknowledgements
 
-// tsrec → Record type declaration
-type Name = Record<string, unknown>
-```
+This extension was inspired by the work of:
 
-## Conventions
-
-- **Single quotes** by default
-- **No semicolons**
-- Tab stops for names, values, and conditions
-- Aliases for common prefixes (e.g. `us` and `useState`)
-
+- [Nathan Chapman](https://github.com/nathanchapman/vscode-javascript-snippets) — JavaScript snippets.
+- [ymulenll](https://github.com/ymulenll/react17plus-snippets) — React snippets.
 
 ## License
 
-MIT
-
-## Credits
-
-Inspired by:
-
-- [@nathanchapman](https://github.com/nathanchapman/vscode-javascript-snippets)
-- [@ymulenll](https://github.com/ymulenll/react17plus-snippets)
+See [LICENSE](LICENSE) for details.

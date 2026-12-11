@@ -21,14 +21,6 @@ const focusConfig: Record<SnippetFocus, { label: string; icon: typeof AllIcon; l
 
 const focusOrder: SnippetFocus[] = ['react', 'global', 'ts'];
 
-function resolveSnippet(rawCode: SnippetItem['result']) {
-	return rawCode
-		.replace(/\$\{\d+\/.*?\/.*?\/(.*?)\}/g, '')
-		.replace(/\$\{TM_FILENAME_BASE[\s\S]*\}/g, 'Componente')
-		.replace(/\$\{\d+:?([^}]*)\}/g, '$1')
-		.replace(/\$\d+/g, '');
-}
-
 function getGroupedItems() {
 	const grouped: Record<SnippetFocus, SnippetItem[]> = {
 		react: [],
@@ -48,13 +40,10 @@ const grouped = getGroupedItems();
 
 <section class="readme-shell">
 	<div class="readme-body">
-		<div class="readme-section">
-			<h3>Usage</h3>
-			<p>
-				Type a prefix in a <code>.js</code>, <code>.ts</code>, <code>.jsx</code>, or <code>.tsx</code> file and press
-				<kbd>Tab</kbd> to expand.
-			</p>
-		</div>
+		<p class="readme-note">
+			React component prefixes emit plain JSX in <code>.jsx</code> and a typed <code>Props</code> component in
+			<code>.tsx</code>.
+		</p>
 
 		{
 			focusOrder.map((focus) => {
@@ -85,7 +74,7 @@ const grouped = getGroupedItems();
 										<span>{item.description}</span>
 									</div>
 									<div class="snippet-code">
-										<Code code={resolveSnippet(item.result)} lang={config.lang} theme="dark-plus" />
+										<Code code={item.result} lang={config.lang} theme="dark-plus" />
 									</div>
 								</div>
 							))}
@@ -105,11 +94,10 @@ const grouped = getGroupedItems();
 												) : null}
 											</div>
 											<div class="snippet-info">
-												<strong>{item.action}</strong>
 												<span>{item.description}</span>
 											</div>
 											<div class="snippet-code">
-												<Code code={resolveSnippet(item.result)} lang={config.lang} theme="dark-plus" />
+												<Code code={item.result} lang={config.lang} theme="dark-plus" />
 											</div>
 										</div>
 									))}

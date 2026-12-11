@@ -1,0 +1,362 @@
+{
+  /*
+   * React imports
+   */
+  "lazy import": {
+    "prefix": "lazy",
+    "body": [
+      "const ${1:Component} = lazy(() => import('${2:module}'))"
+    ],
+    "description": "Insert a lazy import"
+  },
+  /*
+   * Components (JSX)
+   */
+  "react function component export": {
+    "prefix": [
+      "rf",
+      "rfc"
+    ],
+    "scope": "javascriptreact",
+    "body": [
+      "export function ${1:Component}() {",
+      "  return (",
+      "    <div>${1:Component}</div>",
+      "  )",
+      "}"
+    ],
+    "description": "Insert a named function component export"
+  },
+  "react function component default export": {
+    "prefix": [
+      "rfd",
+      "rfcd"
+    ],
+    "scope": "javascriptreact",
+    "body": [
+      "function ${1:Component}() {",
+      "  return (",
+      "    <div>${1:Component}</div>",
+      "  )",
+      "}",
+      "",
+      "export default ${1:Component}"
+    ],
+    "description": "Insert a default exported function component"
+  },
+  "react arrow component export": {
+    "prefix": [
+      "ra",
+      "rafc"
+    ],
+    "scope": "javascriptreact",
+    "body": [
+      "export const ${1:Component} = () => {",
+      "  return (",
+      "    <div>${1:Component}</div>",
+      "  )",
+      "}"
+    ],
+    "description": "Insert a named arrow component export"
+  },
+  "react arrow component default export": {
+    "prefix": [
+      "rad",
+      "rafcd"
+    ],
+    "scope": "javascriptreact",
+    "body": [
+      "const ${1:Component} = () => {",
+      "  return (",
+      "    <div>${1:Component}</div>",
+      "  )",
+      "}",
+      "",
+      "export default ${1:Component}"
+    ],
+    "description": "Insert a default exported arrow component"
+  },
+  /*
+   * Components (TSX)
+   */
+  "react function component export tsx": {
+    "prefix": [
+      "rf",
+      "rfc"
+    ],
+    "scope": "typescriptreact",
+    "body": [
+      "interface Props {",
+      "  ${1:prop}: ${2:string}",
+      "}",
+      "",
+      "export function ${3:Component}({ ${1:prop} }: Props) {",
+      "  return (",
+      "    <div>{${1:prop}}</div>",
+      "  )",
+      "}"
+    ],
+    "description": "Insert a typed function component export"
+  },
+  "react function component default export tsx": {
+    "prefix": [
+      "rfd",
+      "rfcd"
+    ],
+    "scope": "typescriptreact",
+    "body": [
+      "interface Props {",
+      "  ${1:prop}: ${2:string}",
+      "}",
+      "",
+      "function ${3:Component}({ ${1:prop} }: Props) {",
+      "  return (",
+      "    <div>{${1:prop}}</div>",
+      "  )",
+      "}",
+      "",
+      "export default ${3:Component}"
+    ],
+    "description": "Insert a typed default exported function component"
+  },
+  "react arrow component export tsx": {
+    "prefix": [
+      "ra",
+      "rafc"
+    ],
+    "scope": "typescriptreact",
+    "body": [
+      "interface Props {",
+      "  ${1:prop}: ${2:string}",
+      "}",
+      "",
+      "export const ${3:Component} = ({ ${1:prop} }: Props) => {",
+      "  return (",
+      "    <div>{${1:prop}}</div>",
+      "  )",
+      "}"
+    ],
+    "description": "Insert a typed arrow component export"
+  },
+  "react arrow component default export tsx": {
+    "prefix": [
+      "rad",
+      "rafcd"
+    ],
+    "scope": "typescriptreact",
+    "body": [
+      "interface Props {",
+      "  ${1:prop}: ${2:string}",
+      "}",
+      "",
+      "const ${3:Component} = ({ ${1:prop} }: Props) => {",
+      "  return (",
+      "    <div>{${1:prop}}</div>",
+      "  )",
+      "}",
+      "",
+      "export default ${3:Component}"
+    ],
+    "description": "Insert a typed default exported arrow component"
+  },
+  /*
+   * Hooks
+   */
+  "useState": {
+    "prefix": [
+      "us",
+      "useState"
+    ],
+    "body": [
+      "const [${1:state}, ${2:setState}] = useState(${3:initialValue})"
+    ],
+    "description": "Insert a useState declaration"
+  },
+  "useState lazy initializer": {
+    "prefix": [
+      "usl",
+      "useStateLazy"
+    ],
+    "body": [
+      "const [${1:state}, ${2:setState}] = useState(() => ${3:initialValue})"
+    ],
+    "description": "Insert a useState lazy initializer"
+  },
+  "useReducer": {
+    "prefix": [
+      "ured",
+      "useReducer"
+    ],
+    "body": [
+      "const [${1:state}, ${2:dispatch}] = useReducer(${3:reducer}, ${4:initialState})"
+    ],
+    "description": "Insert a useReducer declaration"
+  },
+  "useEffect": {
+    "prefix": [
+      "ue",
+      "useEffect"
+    ],
+    "body": [
+      "useEffect(() => {",
+      "  ${1:effect}",
+      "}, [${2:deps}])"
+    ],
+    "description": "Insert a useEffect block"
+  },
+  "useLayoutEffect": {
+    "prefix": [
+      "ule",
+      "useLayoutEffect"
+    ],
+    "body": [
+      "useLayoutEffect(() => {",
+      "  ${1:effect}",
+      "}, [${2:deps}])"
+    ],
+    "description": "Insert a useLayoutEffect block"
+  },
+  "useContext": {
+    "prefix": [
+      "ucx",
+      "useContext"
+    ],
+    "body": [
+      "const ${1:context} = useContext(${2:Context})"
+    ],
+    "description": "Insert a useContext declaration"
+  },
+  "useCallback": {
+    "prefix": [
+      "uc",
+      "useCallback"
+    ],
+    "body": [
+      "const ${1:callback} = useCallback((${2:args}) => {",
+      "  ${3:body}",
+      "}, [${4:deps}])"
+    ],
+    "description": "Insert a useCallback declaration"
+  },
+  "useMemo": {
+    "prefix": [
+      "um",
+      "useMemo"
+    ],
+    "body": [
+      "const ${1:value} = useMemo(() => {",
+      "  return ${2:expression}",
+      "}, [${3:deps}])"
+    ],
+    "description": "Insert a useMemo declaration"
+  },
+  "useRef": {
+    "prefix": [
+      "uref",
+      "useRef"
+    ],
+    "body": [
+      "const ${1:ref} = useRef(${2:null})"
+    ],
+    "description": "Insert a useRef declaration"
+  },
+  "useId": {
+    "prefix": [
+      "uid",
+      "useId"
+    ],
+    "body": [
+      "const ${1:id} = useId()"
+    ],
+    "description": "Insert a useId declaration"
+  },
+  "useTransition": {
+    "prefix": [
+      "utr",
+      "useTransition"
+    ],
+    "body": [
+      "const [${1:isPending}, ${2:startTransition}] = useTransition()"
+    ],
+    "description": "Insert a useTransition declaration"
+  },
+  "useDeferredValue": {
+    "prefix": [
+      "udv",
+      "useDeferredValue"
+    ],
+    "body": [
+      "const ${1:deferredValue} = useDeferredValue(${2:value})"
+    ],
+    "description": "Insert a useDeferredValue declaration"
+  },
+  "useEffectEvent": {
+    "prefix": [
+      "uee",
+      "useEffectEvent"
+    ],
+    "body": [
+      "const ${1:handleEvent} = useEffectEvent((${2:event}) => {",
+      "  ${3:body}",
+      "})"
+    ],
+    "description": "Insert a useEffectEvent declaration"
+  },
+  /*
+   * React + TypeScript
+   */
+  "react forward ref": {
+    "prefix": "fr",
+    "body": [
+      "const ${1:Component} = forwardRef((${2:props}, ${3:ref}) => {",
+      "  return <div ref={${3:ref}}>{${2:props}}</div>;",
+      "});"
+    ],
+    "description": "Insert a forwardRef component"
+  },
+  "react memo": {
+    "prefix": "rm",
+    "body": [
+      "const ${1:Component} = memo(${2:Component});"
+    ],
+    "description": "Insert a React memo component"
+  },
+  "react context": {
+    "prefix": "cc",
+    "body": [
+      "const ${1:context} = createContext<${2:Type}>(null);"
+    ],
+    "description": "Insert a React context"
+  },
+  /*
+   * Events
+   */
+  "on change handler": {
+    "prefix": "onchange",
+    "body": [
+      "const handleChange = (event: ${1:ChangeEvent}) => {",
+      "  ${2:handler}",
+      "}"
+    ],
+    "description": "Insert an onChange event handler"
+  },
+  "on submit handler": {
+    "prefix": "onsubmit",
+    "body": [
+      "const handleSubmit = (event: ${1:FormEvent}) => {",
+      "  event.preventDefault();",
+      "  ${2:handler}",
+      "}"
+    ],
+    "description": "Insert an onSubmit event handler"
+  },
+  "on click handler": {
+    "prefix": "onclick",
+    "body": [
+      "const handleClick = (event: ${1:MouseEvent}) => {",
+      "  ${2:handler}",
+      "}"
+    ],
+    "description": "Insert an onClick event handler"
+  }
+}

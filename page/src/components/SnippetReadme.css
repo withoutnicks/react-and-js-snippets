@@ -57,6 +57,22 @@
 	gap: 10px;
 }
 
+.readme-note {
+	margin: 0;
+	color: var(--text-secondary);
+	font-size: 0.88rem;
+	line-height: 1.6;
+}
+
+.readme-note code {
+	padding: 2px 6px;
+	border-radius: 4px;
+	background: rgba(255, 255, 255, 0.06);
+	font-family: "Space Mono", "JetBrains Mono", monospace;
+	font-size: 0.86em;
+	color: var(--text-primary);
+}
+
 .section-icon {
 	width: 24px;
 	height: 24px;

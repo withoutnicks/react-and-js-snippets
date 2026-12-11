@@ -32,43 +32,43 @@
     "snippets": [
       {
         "language": "javascript",
-        "path": "./snippets/global.code-snippets"
+        "path": "./vscode/global.code-snippets"
       },
       {
         "language": "typescript",
-        "path": "./snippets/global.code-snippets"
+        "path": "./vscode/global.code-snippets"
       },
       {
         "language": "javascriptreact",
-        "path": "./snippets/global.code-snippets"
+        "path": "./vscode/global.code-snippets"
       },
       {
         "language": "typescriptreact",
-        "path": "./snippets/global.code-snippets"
+        "path": "./vscode/global.code-snippets"
       },
       {
         "language": "typescript",
-        "path": "./snippets/ts.code-snippets"
+        "path": "./vscode/ts.code-snippets"
       },
       {
         "language": "typescriptreact",
-        "path": "./snippets/ts.code-snippets"
+        "path": "./vscode/ts.code-snippets"
       },
       {
         "language": "javascriptreact",
-        "path": "./snippets/react.code-snippets"
+        "path": "./vscode/react.code-snippets"
       },
       {
         "language": "javascript",
-        "path": "./snippets/react.code-snippets"
+        "path": "./vscode/react.code-snippets"
       },
       {
         "language": "typescript",
-        "path": "./snippets/react.code-snippets"
+        "path": "./vscode/react.code-snippets"
       },
       {
         "language": "typescriptreact",
-        "path": "./snippets/react.code-snippets"
+        "path": "./vscode/react.code-snippets"
       }
     ]
   },

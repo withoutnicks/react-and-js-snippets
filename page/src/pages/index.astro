@@ -11,7 +11,7 @@ import './index.css';
 
 <BaseLayout
 	title="Modern React, JS & TypeScript Snippets"
-	description="VS Code snippets for React, JavaScript, and TypeScript. Single quotes, no semicolons, modern hooks, and typed patterns."
+	description="Short-prefix snippets for React, JavaScript, and TypeScript. VS Code today, Zed support in progress."
 >
 	<main class="page-shell">
 		<section class="hero-grid">
@@ -24,7 +24,10 @@ import './index.css';
 					<br />
 					DO MORE +
 				</h1>
-				<p class="hero-body">VS Code snippets for React, JavaScript, and TypeScript.</p>
+				<p class="hero-body">
+					Type a prefix in a <code>.js</code>, <code>.ts</code>, <code>.jsx</code>, or <code>.tsx</code> file and
+					press <kbd>Tab</kbd> to expand.
+				</p>
 
 				<div class="hero-actions">
 					<a
@@ -33,23 +36,27 @@ import './index.css';
 						target="_blank"
 						rel="noreferrer"
 					>
-						<DownloadIcon /> INSTALL EXTENSION
+						<DownloadIcon /> INSTALL FOR VS CODE
 					</a>
-					<a
-						class="secondary-link"
-						href="https://github.com/withoutnicks/react-and-js-snippets"
-						target="_blank"
-						rel="noreferrer"
-					>
-						<GithubIcon /> OPEN REPOSITORY
-					</a>
+					<span class="secondary-link is-soon" aria-disabled="true">
+						<DownloadIcon /> INSTALL FOR ZED <span class="soon-tag">Soon</span>
+					</span>
 				</div>
 			</div>
 
 			<div class="hero-panel dot-grid">
 				<div class="label-row mb-auto">
 					<span class="label-chip">LOGO APP</span>
-					<span class="micro-copy">WTNKS / 2026</span>
+					<a
+						class="icon-link"
+						href="https://github.com/withoutnicks/react-and-js-snippets"
+						target="_blank"
+						rel="noreferrer"
+						aria-label="Open repository"
+						title="Open repository"
+					>
+						<GithubIcon />
+					</a>
 				</div>
 
 				<div class="hero-metric mb-auto">

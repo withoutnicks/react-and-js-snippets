@@ -31,7 +31,7 @@ const SNIPPET_SOURCES: SourceConfig[] = [
 ];
 
 function parseSnippetFile(file: string) {
-	const sourcePath = join(process.cwd(), '..', 'snippets', file);
+	const sourcePath = join(process.cwd(), '..', 'vscode', file);
 	const raw = readFileSync(sourcePath, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 	return JSON.parse(raw) as Record<string, RawSnippet>;
 }
@@ -52,13 +52,18 @@ function buildResult(body: string[]) {
 }
 
 function buildSnippetItems() {
-	return SNIPPET_SOURCES.flatMap(({ file, focus }) => {
+	const items = new Map<string, SnippetItem>();
+
+	for (const { file, focus } of SNIPPET_SOURCES) {
 		const snippets = parseSnippetFile(file);
 
-		return Object.entries(snippets).map(([action, snippet]) => {
+		for (const [action, snippet] of Object.entries(snippets)) {
 			const prefixes = Array.isArray(snippet.prefix) ? snippet.prefix : [snippet.prefix];
+			const key = `${focus}:${prefixes[0]}`;
 
-			return {
+			// The same prefix can exist twice with different scopes (JSX and TSX).
+			// Keep the last one: React previews are highlighted as TSX.
+			items.set(key, {
 				action,
 				description: snippet.description,
 				focus,
@@ -66,9 +71,11 @@ function buildSnippetItems() {
 				prefix: prefixes[0],
 				prefixes,
 				result: buildResult(snippet.body),
-			} satisfies SnippetItem;
-		});
-	});
+			} satisfies SnippetItem);
+		}
+	}
+
+	return [...items.values()];
 }
 
 export const snippetItems = buildSnippetItems();

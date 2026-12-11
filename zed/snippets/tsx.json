@@ -1,0 +1,679 @@
+{
+  "let assignment": {
+    "prefix": "lt",
+    "body": [
+      "let ${1:name} = ${2:value}"
+    ],
+    "description": "Insert a let assignment"
+  },
+  "destructuring let assignment": {
+    "prefix": "dlt",
+    "body": [
+      "let { ${1:name} } = ${2:value}"
+    ],
+    "description": "Insert a destructuring let assignment"
+  },
+  "const assignment": {
+    "prefix": "co",
+    "body": [
+      "const ${1:name} = ${2:value}"
+    ],
+    "description": "Insert a const assignment"
+  },
+  "destructure object": {
+    "prefix": "deso",
+    "body": [
+      "const { ${1:value} } = ${2:object}"
+    ],
+    "description": "Destructure an object"
+  },
+  "destructure array": {
+    "prefix": "desa",
+    "body": [
+      "const [${1:value}] = ${2:array}"
+    ],
+    "description": "Destructure an array"
+  },
+  "else statement": {
+    "prefix": "el",
+    "body": [
+      "else {",
+      "  $0",
+      "}"
+    ],
+    "description": "Insert an else statement"
+  },
+  "if else statement": {
+    "prefix": "ifel",
+    "body": [
+      "if (${1:condition}) {",
+      "  ${2:body}",
+      "} else {",
+      "  $0",
+      "}"
+    ],
+    "description": "Insert an if/else statement"
+  },
+  "else if statement": {
+    "prefix": "elif",
+    "body": [
+      "else if (${1:condition}) {",
+      "  $0",
+      "}"
+    ],
+    "description": "Insert an else if statement"
+  },
+  "ternary operator": {
+    "prefix": "ter",
+    "body": [
+      "${1:condition} ? ${2:trueValue} : ${3:falseValue}"
+    ],
+    "description": "Insert a ternary expression"
+  },
+  "try catch": {
+    "prefix": "tc",
+    "body": [
+      "try {",
+      "  ${1:tryBody}",
+      "} catch (${2:error}) {",
+      "  $0",
+      "}"
+    ],
+    "description": "Insert a try/catch block"
+  },
+  "try finally": {
+    "prefix": "tf",
+    "body": [
+      "try {",
+      "  ${1:tryBody}",
+      "} finally {",
+      "  $0",
+      "}"
+    ],
+    "description": "Insert a try/finally block"
+  },
+  "try catch finally": {
+    "prefix": "tcf",
+    "body": [
+      "try {",
+      "  ${1:tryBody}",
+      "} catch (${2:error}) {",
+      "  ${3:catchBody}",
+      "} finally {",
+      "  $0",
+      "}"
+    ],
+    "description": "Insert a try/catch/finally block"
+  },
+  "switch case": {
+    "prefix": "sw",
+    "body": [
+      "switch (${1:value}) {",
+      "  case ${2:caseValue}:",
+      "    ${3:caseBody}",
+      "    break",
+      "  default:",
+      "    $0",
+      "}"
+    ],
+    "description": "Insert a switch statement"
+  },
+  "arrow function expression": {
+    "prefix": "arrow",
+    "body": [
+      "(${1:args}) => {",
+      "  $0",
+      "}"
+    ],
+    "description": "Insert an arrow function expression"
+  },
+  "named function": {
+    "prefix": "fn",
+    "body": [
+      "function ${1:name}(${2:args}) {",
+      "  $0",
+      "}"
+    ],
+    "description": "Insert a named function"
+  },
+  "arrow function assignment": {
+    "prefix": "arf",
+    "body": [
+      "const ${1:name} = (${2:args}) => {",
+      "  $0",
+      "}"
+    ],
+    "description": "Insert an arrow function assignment"
+  },
+  "async function": {
+    "prefix": "afn",
+    "body": [
+      "async function ${1:name}(${2:args}) {",
+      "  $0",
+      "}"
+    ],
+    "description": "Insert an async function"
+  },
+  "forEach loop": {
+    "prefix": "fe",
+    "body": [
+      "${1:items}.forEach((${2:item}) => {",
+      "  $0",
+      "})"
+    ],
+    "description": "Insert a forEach loop"
+  },
+  "map callback": {
+    "prefix": "map",
+    "body": [
+      "${1:items}.map((${2:item}) => {",
+      "  $0",
+      "})"
+    ],
+    "description": "Insert a map callback"
+  },
+  "reduce callback": {
+    "prefix": "reduce",
+    "body": [
+      "${1:items}.reduce((${2:previous}, ${3:current}) => {",
+      "  return ${2:previous}",
+      "}, ${4:initialValue})"
+    ],
+    "description": "Insert a reduce callback"
+  },
+  "filter callback": {
+    "prefix": "filter",
+    "body": [
+      "${1:items}.filter((${2:item}) => {",
+      "  $0",
+      "})"
+    ],
+    "description": "Insert a filter callback"
+  },
+  "find callback": {
+    "prefix": "find",
+    "body": [
+      "${1:items}.find((${2:item}) => {",
+      "  $0",
+      "})"
+    ],
+    "description": "Insert a find callback"
+  },
+  "return statement": {
+    "prefix": "ret",
+    "body": [
+      "return ${1:value}"
+    ],
+    "description": "Insert a return statement"
+  },
+  "export default": {
+    "prefix": "exd",
+    "body": [
+      "export default ${1:value}"
+    ],
+    "description": "Insert an export default statement"
+  },
+  "import named module": {
+    "prefix": "imp",
+    "body": [
+      "import { ${2:name} } from '${1:module}'"
+    ],
+    "description": "Insert a named import"
+  },
+  "import default module": {
+    "prefix": "imd",
+    "body": [
+      "import ${2:name} from '${1:module}'"
+    ],
+    "description": "Insert a default import"
+  },
+  "import css": {
+    "prefix": "imcss",
+    "body": [
+      "import './${1:styles}.css'"
+    ],
+    "description": "Insert a CSS import"
+  },
+  "import css module": {
+    "prefix": "imcssmd",
+    "body": [
+      "import styles from './${1:styles}.module.css'"
+    ],
+    "description": "Insert a CSS module import"
+  },
+  "console.log": {
+    "prefix": "cl",
+    "body": [
+      "console.log(${1:value})"
+    ],
+    "description": "Insert a console.log call"
+  },
+  "console.error": {
+    "prefix": "ce",
+    "body": [
+      "console.error(${1:error})"
+    ],
+    "description": "Insert a console.error call"
+  },
+  "console.warn": {
+    "prefix": "cw",
+    "body": [
+      "console.warn(${1:value})"
+    ],
+    "description": "Insert a console.warn call"
+  },
+  "console.table": {
+    "prefix": "ct",
+    "body": [
+      "console.table(${1:value})"
+    ],
+    "description": "Insert a console.table call"
+  },
+  "setTimeout": {
+    "prefix": "st",
+    "body": [
+      "setTimeout(() => {",
+      "  ${1:body}",
+      "}, ${2:delay})"
+    ],
+    "description": "Insert a setTimeout call"
+  },
+  "setInterval": {
+    "prefix": "si",
+    "body": [
+      "setInterval(() => {",
+      "  ${1:body}",
+      "}, ${2:delay})"
+    ],
+    "description": "Insert a setInterval call"
+  },
+  "lazy import": {
+    "prefix": "lazy",
+    "body": [
+      "const ${1:Component} = lazy(() => import('${2:module}'))"
+    ],
+    "description": "Insert a lazy import"
+  },
+  "useState": {
+    "prefix": "us",
+    "body": [
+      "const [${1:state}, ${2:setState}] = useState(${3:initialValue})"
+    ],
+    "description": "Insert a useState declaration"
+  },
+  "useState lazy initializer": {
+    "prefix": "usl",
+    "body": [
+      "const [${1:state}, ${2:setState}] = useState(() => ${3:initialValue})"
+    ],
+    "description": "Insert a useState lazy initializer"
+  },
+  "useReducer": {
+    "prefix": "ured",
+    "body": [
+      "const [${1:state}, ${2:dispatch}] = useReducer(${3:reducer}, ${4:initialState})"
+    ],
+    "description": "Insert a useReducer declaration"
+  },
+  "useEffect": {
+    "prefix": "ue",
+    "body": [
+      "useEffect(() => {",
+      "  ${1:effect}",
+      "}, [${2:deps}])"
+    ],
+    "description": "Insert a useEffect block"
+  },
+  "useLayoutEffect": {
+    "prefix": "ule",
+    "body": [
+      "useLayoutEffect(() => {",
+      "  ${1:effect}",
+      "}, [${2:deps}])"
+    ],
+    "description": "Insert a useLayoutEffect block"
+  },
+  "useContext": {
+    "prefix": "ucx",
+    "body": [
+      "const ${1:context} = useContext(${2:Context})"
+    ],
+    "description": "Insert a useContext declaration"
+  },
+  "useCallback": {
+    "prefix": "uc",
+    "body": [
+      "const ${1:callback} = useCallback((${2:args}) => {",
+      "  ${3:body}",
+      "}, [${4:deps}])"
+    ],
+    "description": "Insert a useCallback declaration"
+  },
+  "useMemo": {
+    "prefix": "um",
+    "body": [
+      "const ${1:value} = useMemo(() => {",
+      "  return ${2:expression}",
+      "}, [${3:deps}])"
+    ],
+    "description": "Insert a useMemo declaration"
+  },
+  "useRef": {
+    "prefix": "uref",
+    "body": [
+      "const ${1:ref} = useRef(${2:null})"
+    ],
+    "description": "Insert a useRef declaration"
+  },
+  "useId": {
+    "prefix": "uid",
+    "body": [
+      "const ${1:id} = useId()"
+    ],
+    "description": "Insert a useId declaration"
+  },
+  "useTransition": {
+    "prefix": "utr",
+    "body": [
+      "const [${1:isPending}, ${2:startTransition}] = useTransition()"
+    ],
+    "description": "Insert a useTransition declaration"
+  },
+  "useDeferredValue": {
+    "prefix": "udv",
+    "body": [
+      "const ${1:deferredValue} = useDeferredValue(${2:value})"
+    ],
+    "description": "Insert a useDeferredValue declaration"
+  },
+  "useEffectEvent": {
+    "prefix": "uee",
+    "body": [
+      "const ${1:handleEvent} = useEffectEvent((${2:event}) => {",
+      "  ${3:body}",
+      "})"
+    ],
+    "description": "Insert a useEffectEvent declaration"
+  },
+  "react forward ref": {
+    "prefix": "fr",
+    "body": [
+      "const ${1:Component} = forwardRef((${2:props}, ${3:ref}) => {",
+      "  return <div ref={${3:ref}}>{${2:props}}</div>;",
+      "});"
+    ],
+    "description": "Insert a forwardRef component"
+  },
+  "react memo": {
+    "prefix": "rm",
+    "body": [
+      "const ${1:Component} = memo(${2:Component});"
+    ],
+    "description": "Insert a React memo component"
+  },
+  "react context": {
+    "prefix": "cc",
+    "body": [
+      "const ${1:context} = createContext<${2:Type}>(null);"
+    ],
+    "description": "Insert a React context"
+  },
+  "on change handler": {
+    "prefix": "onchange",
+    "body": [
+      "const handleChange = (event: ${1:ChangeEvent}) => {",
+      "  ${2:handler}",
+      "}"
+    ],
+    "description": "Insert an onChange event handler"
+  },
+  "on submit handler": {
+    "prefix": "onsubmit",
+    "body": [
+      "const handleSubmit = (event: ${1:FormEvent}) => {",
+      "  event.preventDefault();",
+      "  ${2:handler}",
+      "}"
+    ],
+    "description": "Insert an onSubmit event handler"
+  },
+  "on click handler": {
+    "prefix": "onclick",
+    "body": [
+      "const handleClick = (event: ${1:MouseEvent}) => {",
+      "  ${2:handler}",
+      "}"
+    ],
+    "description": "Insert an onClick event handler"
+  },
+  "react function component export tsx": {
+    "prefix": "rf",
+    "body": [
+      "interface Props {",
+      "  ${1:prop}: ${2:string}",
+      "}",
+      "",
+      "export function ${3:Component}({ ${1:prop} }: Props) {",
+      "  return (",
+      "    <div>{${1:prop}}</div>",
+      "  )",
+      "}"
+    ],
+    "description": "Insert a typed function component export"
+  },
+  "react function component default export tsx": {
+    "prefix": "rfd",
+    "body": [
+      "interface Props {",
+      "  ${1:prop}: ${2:string}",
+      "}",
+      "",
+      "function ${3:Component}({ ${1:prop} }: Props) {",
+      "  return (",
+      "    <div>{${1:prop}}</div>",
+      "  )",
+      "}",
+      "",
+      "export default ${3:Component}"
+    ],
+    "description": "Insert a typed default exported function component"
+  },
+  "react arrow component export tsx": {
+    "prefix": "ra",
+    "body": [
+      "interface Props {",
+      "  ${1:prop}: ${2:string}",
+      "}",
+      "",
+      "export const ${3:Component} = ({ ${1:prop} }: Props) => {",
+      "  return (",
+      "    <div>{${1:prop}}</div>",
+      "  )",
+      "}"
+    ],
+    "description": "Insert a typed arrow component export"
+  },
+  "react arrow component default export tsx": {
+    "prefix": "rad",
+    "body": [
+      "interface Props {",
+      "  ${1:prop}: ${2:string}",
+      "}",
+      "",
+      "const ${3:Component} = ({ ${1:prop} }: Props) => {",
+      "  return (",
+      "    <div>{${1:prop}}</div>",
+      "  )",
+      "}",
+      "",
+      "export default ${3:Component}"
+    ],
+    "description": "Insert a typed default exported arrow component"
+  },
+  "type declaration": {
+    "prefix": "tst",
+    "body": [
+      "type ${1:Name} = {",
+      "  $0",
+      "}"
+    ],
+    "description": "Insert a type declaration"
+  },
+  "interface declaration": {
+    "prefix": "tsi",
+    "body": [
+      "interface ${1:Name} {",
+      "  $0",
+      "}"
+    ],
+    "description": "Insert an interface declaration"
+  },
+  "enum declaration": {
+    "prefix": "tsen",
+    "body": [
+      "enum ${1:Name} {",
+      "  $0",
+      "}"
+    ],
+    "description": "Insert an enum declaration"
+  },
+  "union type declaration": {
+    "prefix": "tsu",
+    "body": [
+      "type ${1:Name} = ${2:TypeA} | ${3:TypeB}"
+    ],
+    "description": "Insert a union type declaration"
+  },
+  "record type declaration": {
+    "prefix": "tsrec",
+    "body": [
+      "type ${1:Name} = Record<${2:string}, ${3:unknown}>"
+    ],
+    "description": "Insert a Record type declaration"
+  },
+  "generic type declaration": {
+    "prefix": "tsg",
+    "body": [
+      "type ${1:Name}<${2:Type}> = {",
+      "  $0",
+      "}"
+    ],
+    "description": "Insert a generic type declaration"
+  },
+  "generic interface declaration": {
+    "prefix": "tsig",
+    "body": [
+      "interface ${1:Name}<${2:Type}> {",
+      "  $0",
+      "}"
+    ],
+    "description": "Insert a generic interface declaration"
+  },
+  "type guard": {
+    "prefix": "tsguard",
+    "body": [
+      "function is${1:Name}(${2:value}: ${3:unknown}): value is ${4:Type} {",
+      "  return ${5:condition}",
+      "}"
+    ],
+    "description": "Insert a type guard"
+  },
+  "type assertion": {
+    "prefix": "tsassert",
+    "body": [
+      "const ${1:name} = ${2:value} as ${3:Type}"
+    ],
+    "description": "Insert a type assertion"
+  },
+  "tuple type declaration": {
+    "prefix": "tstuple",
+    "body": [
+      "type ${1:Name} = [${2:TypeA}, ${3:TypeB}]"
+    ],
+    "description": "Insert a tuple type declaration"
+  },
+  "readonly type declaration": {
+    "prefix": "tsro",
+    "body": [
+      "type ${1:Name} = Readonly<${2:Type}>"
+    ],
+    "description": "Insert a Readonly type declaration"
+  },
+  "partial type declaration": {
+    "prefix": "tspt",
+    "body": [
+      "type ${1:Name} = Partial<${2:Type}>"
+    ],
+    "description": "Insert a Partial type declaration"
+  },
+  "required type declaration": {
+    "prefix": "tsreq",
+    "body": [
+      "type ${1:Name} = Required<${2:Type}>"
+    ],
+    "description": "Insert a Required type declaration"
+  },
+  "pick type declaration": {
+    "prefix": "tspick",
+    "body": [
+      "type ${1:Name} = Pick<${2:Base}, ${3:Keys}>"
+    ],
+    "description": "Insert a Pick type declaration"
+  },
+  "omit type declaration": {
+    "prefix": "tsomit",
+    "body": [
+      "type ${1:Name} = Omit<${2:Base}, ${3:Keys}>"
+    ],
+    "description": "Insert an Omit type declaration"
+  },
+  "exclude type declaration": {
+    "prefix": "tsex",
+    "body": [
+      "type ${1:Name} = Exclude<${2:Union}, ${3}>"
+    ],
+    "description": "Insert an Exclude type declaration"
+  },
+  "extract type declaration": {
+    "prefix": "tsext",
+    "body": [
+      "type ${1:Name} = Extract<${2:Union}, ${3}>"
+    ],
+    "description": "Insert an Extract type declaration"
+  },
+  "nonnullable type declaration": {
+    "prefix": "tsnn",
+    "body": [
+      "type ${1:Name} = NonNullable<${2:Type}>"
+    ],
+    "description": "Insert a NonNullable type declaration"
+  },
+  "returntype type declaration": {
+    "prefix": "tsret",
+    "body": [
+      "type ${1:Name} = ReturnType<${2:function}>"
+    ],
+    "description": "Insert a ReturnType type declaration"
+  },
+  "parameters type declaration": {
+    "prefix": "tspar",
+    "body": [
+      "type ${1:Name} = Parameters<${2:function}>"
+    ],
+    "description": "Insert a Parameters type declaration"
+  },
+  "instancetype type declaration": {
+    "prefix": "tsinst",
+    "body": [
+      "type ${1:Name} = InstanceType<${2:interface}>"
+    ],
+    "description": "Insert an InstanceType type declaration"
+  },
+  "awaited type declaration": {
+    "prefix": "tsawa",
+    "body": [
+      "type ${1:Name} = Awaited<${2:Type}>"
+    ],
+    "description": "Insert an Awaited type declaration"
+  }
+}

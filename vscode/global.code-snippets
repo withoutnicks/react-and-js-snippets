@@ -1,73 +1,61 @@
 {
   /*
-   * Global Utilities
+   * Global
    */
-  "let statement": {
-    "prefix": "l",
-    "body": [
-      "let ${0:name}"
-    ],
-    "description": "Insert a let declaration"
-  },
   "let assignment": {
-    "prefix": "l=",
+    "prefix": "lt",
     "body": [
-      "let ${1:name} = ${0:value}"
+      "let ${1:name} = ${2:value}"
     ],
     "description": "Insert a let assignment"
   },
   "destructuring let assignment": {
-    "prefix": "dl=",
+    "prefix": "dlt",
     "body": [
-      "let { ${1:name} } = ${0:value}"
+      "let { ${1:name} } = ${2:value}"
     ],
     "description": "Insert a destructuring let assignment"
   },
   "const assignment": {
-    "prefix": [
-      "co",
-      "co="
-    ],
+    "prefix": "co",
     "body": [
-      "const ${1:name} = ${0:value}"
+      "const ${1:name} = ${2:value}"
     ],
     "description": "Insert a const assignment"
   },
-  "destructuring const assignment": {
-    "prefix": "dco=",
+  "destructure object": {
+    "prefix": "deso",
     "body": [
-      "const { ${1:name} } = ${0:value}"
+      "const { ${1:value} } = ${2:object}"
     ],
-    "description": "Insert a destructuring const assignment"
+    "description": "Destructure an object"
+  },
+  "destructure array": {
+    "prefix": "desa",
+    "body": [
+      "const [${1:value}] = ${2:array}"
+    ],
+    "description": "Destructure an array"
   },
   /*
-   * Control Flow
+   * Control flow
    */
-  "if statement": {
-    "prefix": "if",
-    "body": [
-      "if (${1:condition}) {",
-      "\t${0}",
-      "}"
-    ],
-    "description": "Insert an if statement"
-  },
   "else statement": {
     "prefix": "el",
     "body": [
       "else {",
-      "\t${0}",
+      "  $0",
       "}"
     ],
     "description": "Insert an else statement"
   },
-  "if/else statement": {
+  "if else statement": {
     "prefix": "ifel",
     "body": [
       "if (${1:condition}) {",
-      "\t${2}",
+      "  ${2:body}",
       "} else {",
-      "\t${0}",
+      "  $0",
       "}"
     ],
     "description": "Insert an if/else statement"
@@ -76,7 +64,7 @@
     "prefix": "elif",
     "body": [
       "else if (${1:condition}) {",
-      "\t${0}",
+      "  $0",
       "}"
     ],
     "description": "Insert an else if statement"
@@ -84,41 +72,41 @@
   "ternary operator": {
     "prefix": "ter",
     "body": [
-      "${1:condition} ? ${2:trueValue} : ${0:falseValue}"
+      "${1:condition} ? ${2:trueValue} : ${3:falseValue}"
     ],
     "description": "Insert a ternary expression"
   },
-  "try/catch": {
+  "try catch": {
     "prefix": "tc",
     "body": [
       "try {",
-      "\t${2}",
-      "} catch (${1:error}) {",
-      "\t${0}",
+      "  ${1:tryBody}",
+      "} catch (${2:error}) {",
+      "  $0",
       "}"
     ],
     "description": "Insert a try/catch block"
   },
-  "try/finally": {
+  "try finally": {
     "prefix": "tf",
     "body": [
       "try {",
-      "\t${1}",
+      "  ${1:tryBody}",
       "} finally {",
-      "\t${0}",
+      "  $0",
       "}"
     ],
     "description": "Insert a try/finally block"
   },
-  "try/catch/finally": {
+  "try catch finally": {
     "prefix": "tcf",
     "body": [
       "try {",
-      "\t${2}",
-      "} catch (${1:error}) {",
-      "\t${3}",
+      "  ${1:tryBody}",
+      "} catch (${2:error}) {",
+      "  ${3:catchBody}",
       "} finally {",
-      "\t${0}",
+      "  $0",
       "}"
     ],
     "description": "Insert a try/catch/finally block"
@@ -127,11 +115,11 @@
     "prefix": "sw",
     "body": [
       "switch (${1:value}) {",
-      "\tcase ${2:caseValue}:",
-      "\t\t${3}",
-      "\t\tbreak",
-      "\tdefault:",
-      "\t\t${0}",
+      "  case ${2:caseValue}:",
+      "    ${3:caseBody}",
+      "    break",
+      "  default:",
+      "    $0",
       "}"
     ],
     "description": "Insert a switch statement"
@@ -139,67 +127,41 @@
   /*
    * Functions
    */
-  "arrow function assignment": {
+  "arrow function expression": {
     "prefix": "arrow",
     "body": [
-      "const ${1:name} = (${2:args}) => {",
-      "\t${0}",
+      "(${1:args}) => {",
+      "  $0",
       "}"
     ],
-    "description": "Insert an arrow function assignment"
-  },
-  "anonymous function": {
-    "prefix": "f",
-    "body": [
-      "function (${1:args}) {",
-      "\t${0}",
-      "}"
-    ],
-    "description": "Insert an anonymous function"
+    "description": "Insert an arrow function expression"
   },
   "named function": {
     "prefix": "fn",
     "body": [
       "function ${1:name}(${2:args}) {",
-      "\t${0}",
+      "  $0",
       "}"
     ],
     "description": "Insert a named function"
   },
-  "arrow function expression": {
-    "prefix": "afb",
+  "arrow function assignment": {
+    "prefix": "arf",
     "body": [
-      "(${1:args}) => {",
-      "\t${0}",
+      "const ${1:name} = (${2:args}) => {",
+      "  $0",
       "}"
     ],
-    "description": "Insert an arrow function expression"
+    "description": "Insert an arrow function assignment"
   },
   "async function": {
     "prefix": "afn",
     "body": [
       "async function ${1:name}(${2:args}) {",
-      "\t${0}",
+      "  $0",
       "}"
     ],
     "description": "Insert an async function"
-  },
-  /*
-   * Objects & Arrays
-   */
-  "destructure object": {
-    "prefix": "deso",
-    "body": [
-      "const { ${2:value} } = ${1:object}"
-    ],
-    "description": "Destructure an object"
-  },
-  "destructure array": {
-    "prefix": "desa",
-    "body": [
-      "const [${2:value}] = ${1:array}"
-    ],
-    "description": "Destructure an array"
   },
   /*
    * Iterables
@@ -208,7 +170,7 @@
     "prefix": "fe",
     "body": [
       "${1:items}.forEach((${2:item}) => {",
-      "\t${0}",
+      "  $0",
       "})"
     ],
     "description": "Insert a forEach loop"
@@ -217,7 +179,7 @@
     "prefix": "map",
     "body": [
       "${1:items}.map((${2:item}) => {",
-      "\t${0}",
+      "  $0",
       "})"
     ],
     "description": "Insert a map callback"
@@ -226,9 +188,8 @@
     "prefix": "reduce",
     "body": [
       "${1:items}.reduce((${2:previous}, ${3:current}) => {",
-      "\t${4}",
-      "\treturn ${0:previous}",
-      "}, ${5:initialValue})"
+      "  return ${2:previous}",
+      "}, ${4:initialValue})"
     ],
     "description": "Insert a reduce callback"
   },
@@ -236,7 +197,7 @@
     "prefix": "filter",
     "body": [
       "${1:items}.filter((${2:item}) => {",
-      "\t${0}",
+      "  $0",
       "})"
     ],
     "description": "Insert a filter callback"
@@ -245,51 +206,41 @@
     "prefix": "find",
     "body": [
       "${1:items}.find((${2:item}) => {",
-      "\t${0}",
+      "  $0",
       "})"
     ],
     "description": "Insert a find callback"
   },
   /*
-   * Return Values
+   * Modules
    */
   "return statement": {
-    "prefix": "r",
+    "prefix": "ret",
     "body": [
-      "return ${0:value}"
+      "return ${1:value}"
     ],
     "description": "Insert a return statement"
   },
-  /*
-   * Modules
-   */
   "export default": {
     "prefix": "exd",
     "body": [
-      "export default ${0:value}"
+      "export default ${1:value}"
     ],
     "description": "Insert an export default statement"
   },
   "import named module": {
     "prefix": "imp",
     "body": [
-      "import { ${1:moduleName} } from '${0:module}'"
+      "import { ${2:name} } from '${1:module}'"
     ],
     "description": "Insert a named import"
   },
   "import default module": {
     "prefix": "imd",
     "body": [
-      "import ${1:moduleName} from '${0:module}'"
+      "import ${2:name} from '${1:module}'"
     ],
     "description": "Insert a default import"
-  },
-  "import react": {
-    "prefix": "imr",
-    "body": [
-      "import React from 'react'"
-    ],
-    "description": "Insert a React import"
   },
   "import css": {
     "prefix": [
@@ -297,7 +248,7 @@
       "impcss"
     ],
     "body": [
-      "import './${0:styles}.css'"
+      "import './${1:styles}.css'"
     ],
     "description": "Insert a CSS import"
   },
@@ -307,7 +258,7 @@
       "impcssmd"
     ],
     "body": [
-      "import styles from './${0:styles}.module.css'"
+      "import styles from './${1:styles}.module.css'"
     ],
     "description": "Insert a CSS module import"
   },
@@ -317,28 +268,28 @@
   "console.log": {
     "prefix": "cl",
     "body": [
-      "console.log(${0:value})"
+      "console.log(${1:value})"
     ],
     "description": "Insert a console.log call"
   },
   "console.error": {
     "prefix": "ce",
     "body": [
-      "console.error(${0:error})"
+      "console.error(${1:error})"
     ],
     "description": "Insert a console.error call"
   },
   "console.warn": {
     "prefix": "cw",
     "body": [
-      "console.warn(${0:value})"
+      "console.warn(${1:value})"
     ],
     "description": "Insert a console.warn call"
   },
   "console.table": {
     "prefix": "ct",
     "body": [
-      "console.table(${0:value})"
+      "console.table(${1:value})"
     ],
     "description": "Insert a console.table call"
   },
@@ -349,8 +300,8 @@
     "prefix": "st",
     "body": [
       "setTimeout(() => {",
-      "\t${0}",
-      "}, ${1:delay})"
+      "  ${1:body}",
+      "}, ${2:delay})"
     ],
     "description": "Insert a setTimeout call"
   },
@@ -358,18 +309,9 @@
     "prefix": "si",
     "body": [
       "setInterval(() => {",
-      "\t${0}",
-      "}, ${1:delay})"
+      "  ${1:body}",
+      "}, ${2:delay})"
     ],
     "description": "Insert a setInterval call"
-  },
-  "setImmediate": {
-    "prefix": "sim",
-    "body": [
-      "setImmediate(() => {",
-      "\t${0}",
-      "})"
-    ],
-    "description": "Insert a setImmediate call"
   }
 }

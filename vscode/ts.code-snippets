@@ -1,0 +1,171 @@
+{
+  /*
+   * TypeScript
+   */
+  "type declaration": {
+    "prefix": "tst",
+    "body": [
+      "type ${1:Name} = {",
+      "  $0",
+      "}"
+    ],
+    "description": "Insert a type declaration"
+  },
+  "interface declaration": {
+    "prefix": "tsi",
+    "body": [
+      "interface ${1:Name} {",
+      "  $0",
+      "}"
+    ],
+    "description": "Insert an interface declaration"
+  },
+  "enum declaration": {
+    "prefix": "tsen",
+    "body": [
+      "enum ${1:Name} {",
+      "  $0",
+      "}"
+    ],
+    "description": "Insert an enum declaration"
+  },
+  "union type declaration": {
+    "prefix": "tsu",
+    "body": [
+      "type ${1:Name} = ${2:TypeA} | ${3:TypeB}"
+    ],
+    "description": "Insert a union type declaration"
+  },
+  "record type declaration": {
+    "prefix": "tsrec",
+    "body": [
+      "type ${1:Name} = Record<${2:string}, ${3:unknown}>"
+    ],
+    "description": "Insert a Record type declaration"
+  },
+  "generic type declaration": {
+    "prefix": "tsg",
+    "body": [
+      "type ${1:Name}<${2:Type}> = {",
+      "  $0",
+      "}"
+    ],
+    "description": "Insert a generic type declaration"
+  },
+  "generic interface declaration": {
+    "prefix": "tsig",
+    "body": [
+      "interface ${1:Name}<${2:Type}> {",
+      "  $0",
+      "}"
+    ],
+    "description": "Insert a generic interface declaration"
+  },
+  "type guard": {
+    "prefix": "tsguard",
+    "body": [
+      "function is${1:Name}(${2:value}: ${3:unknown}): value is ${4:Type} {",
+      "  return ${5:condition}",
+      "}"
+    ],
+    "description": "Insert a type guard"
+  },
+  "type assertion": {
+    "prefix": "tsassert",
+    "body": [
+      "const ${1:name} = ${2:value} as ${3:Type}"
+    ],
+    "description": "Insert a type assertion"
+  },
+  "tuple type declaration": {
+    "prefix": "tstuple",
+    "body": [
+      "type ${1:Name} = [${2:TypeA}, ${3:TypeB}]"
+    ],
+    "description": "Insert a tuple type declaration"
+  },
+  "readonly type declaration": {
+    "prefix": "tsro",
+    "body": [
+      "type ${1:Name} = Readonly<${2:Type}>"
+    ],
+    "description": "Insert a Readonly type declaration"
+  },
+  "partial type declaration": {
+    "prefix": "tspt",
+    "body": [
+      "type ${1:Name} = Partial<${2:Type}>"
+    ],
+    "description": "Insert a Partial type declaration"
+  },
+  "required type declaration": {
+    "prefix": "tsreq",
+    "body": [
+      "type ${1:Name} = Required<${2:Type}>"
+    ],
+    "description": "Insert a Required type declaration"
+  },
+  "pick type declaration": {
+    "prefix": "tspick",
+    "body": [
+      "type ${1:Name} = Pick<${2:Base}, ${3:Keys}>"
+    ],
+    "description": "Insert a Pick type declaration"
+  },
+  "omit type declaration": {
+    "prefix": "tsomit",
+    "body": [
+      "type ${1:Name} = Omit<${2:Base}, ${3:Keys}>"
+    ],
+    "description": "Insert an Omit type declaration"
+  },
+  "exclude type declaration": {
+    "prefix": "tsex",
+    "body": [
+      "type ${1:Name} = Exclude<${2:Union}, ${3}>"
+    ],
+    "description": "Insert an Exclude type declaration"
+  },
+  "extract type declaration": {
+    "prefix": "tsext",
+    "body": [
+      "type ${1:Name} = Extract<${2:Union}, ${3}>"
+    ],
+    "description": "Insert an Extract type declaration"
+  },
+  "nonnullable type declaration": {
+    "prefix": "tsnn",
+    "body": [
+      "type ${1:Name} = NonNullable<${2:Type}>"
+    ],
+    "description": "Insert a NonNullable type declaration"
+  },
+  "returntype type declaration": {
+    "prefix": "tsret",
+    "body": [
+      "type ${1:Name} = ReturnType<${2:function}>"
+    ],
+    "description": "Insert a ReturnType type declaration"
+  },
+  "parameters type declaration": {
+    "prefix": "tspar",
+    "body": [
+      "type ${1:Name} = Parameters<${2:function}>"
+    ],
+    "description": "Insert a Parameters type declaration"
+  },
+  "instancetype type declaration": {
+    "prefix": "tsinst",
+    "body": [
+      "type ${1:Name} = InstanceType<${2:interface}>"
+    ],
+    "description": "Insert an InstanceType type declaration"
+  },
+  "awaited type declaration": {
+    "prefix": "tsawa",
+    "body": [
+      "type ${1:Name} = Awaited<${2:Type}>"
+    ],
+    "description": "Insert an Awaited type declaration"
+  }
+}
