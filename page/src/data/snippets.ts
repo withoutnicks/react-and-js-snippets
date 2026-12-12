@@ -4,10 +4,8 @@ import { join } from 'node:path';
 export type SnippetFocus = 'ts' | 'react' | 'global';
 
 export type SnippetItem = {
-	action: string;
 	description: string;
 	focus: SnippetFocus;
-	id: string;
 	prefix: string;
 	prefixes: string[];
 	result: string;
@@ -57,17 +55,15 @@ function buildSnippetItems() {
 	for (const { file, focus } of SNIPPET_SOURCES) {
 		const snippets = parseSnippetFile(file);
 
-		for (const [action, snippet] of Object.entries(snippets)) {
+		for (const [_action, snippet] of Object.entries(snippets)) {
 			const prefixes = Array.isArray(snippet.prefix) ? snippet.prefix : [snippet.prefix];
 			const key = `${focus}:${prefixes[0]}`;
 
 			// The same prefix can exist twice with different scopes (JSX and TSX).
 			// Keep the last one: React previews are highlighted as TSX.
 			items.set(key, {
-				action,
 				description: snippet.description,
 				focus,
-				id: `${focus}-${prefixes[0]}`,
 				prefix: prefixes[0],
 				prefixes,
 				result: buildResult(snippet.body),

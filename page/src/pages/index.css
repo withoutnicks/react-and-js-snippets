@@ -118,22 +118,6 @@
 	background: rgba(255, 255, 255, 0.04);
 }
 
-.secondary-link.is-soon,
-.secondary-link.is-soon:hover {
-	border-color: var(--border-visible);
-	background: rgba(255, 255, 255, 0.02);
-	color: var(--text-secondary);
-	cursor: not-allowed;
-}
-
-.soon-tag {
-	padding: 1px 6px;
-	border: 1px solid var(--border-visible);
-	border-radius: 999px;
-	font-size: 9px;
-	letter-spacing: 0.08em;
-}
-
 .icon-link {
 	display: inline-flex;
 	align-items: center;
